@@ -80,5 +80,6 @@ describe('SmashEgg — state machine', () => {
     expect(picked).toBeDisabled();
     expect(hammer?.style.animationDuration).toBe('900ms');
     expect(hammer?.querySelector('svg')).toBeInTheDocument();
+    expect(hammer?.parentElement).toBe(picked?.querySelector('.pk-egg__egg'));
   });
 });

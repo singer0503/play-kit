@@ -140,7 +140,7 @@ export const ScratchCard = forwardRef<ScratchCardRef, ScratchCardProps>(function
     if (!ctx) return 0;
     const W = canvas.width;
     const H = canvas.height;
-    const step = 8 * (isSSR() ? 1 : window.devicePixelRatio || 1);
+    const step = Math.max(1, Math.round(8 * (isSSR() ? 1 : window.devicePixelRatio || 1)));
     try {
       const data = ctx.getImageData(0, 0, W, H).data;
       let cleared = 0;
@@ -162,14 +162,13 @@ export const ScratchCard = forwardRef<ScratchCardRef, ScratchCardProps>(function
   const finalize = useCallback(() => {
     if (finalizedRef.current) return;
     finalizedRef.current = true;
+    setProgress(1);
     // 全部清空 cover
     const canvas = canvasRef.current;
     if (canvas) {
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillRect(0, 0, CARD_W, CARD_H);
-        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, CARD_W, CARD_H);
       }
     }
     setState(prize.win ? 'won' : 'lost');

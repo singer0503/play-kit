@@ -1,5 +1,14 @@
 # @play-kit/games
 
+## 0.4.2
+
+### Patch Changes
+
+- Anchor the Smash Egg hammer to the selected egg artwork and align its strike
+  with the egg crest, including scaled embeds and host stage-padding overrides.
+- Include the existing GameHub Scratch Card patch: sample integer pixels at
+  fractional device scales and fully clear the foil when revealing a result.
+
 ## 0.4.1
 
 ### Patch Changes

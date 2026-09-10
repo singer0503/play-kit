@@ -51,6 +51,23 @@ describe('ScratchCard — state machine', () => {
     expect(ref.current?.getState()).toBe('claimed');
   });
 
+  it('revealAll clears the foil once and reports full progress', () => {
+    const ref = createRef<ScratchCardRef>();
+    const onReveal = vi.fn();
+    render(<ScratchCard ref={ref} prize={winPrize} onReveal={onReveal} />, {
+      wrapper: Wrapper,
+    });
+    const clear = vi.fn();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      clearRect: clear,
+    } as unknown as CanvasRenderingContext2D);
+    act(() => ref.current?.revealAll());
+    act(() => ref.current?.revealAll());
+    expect(clear).toHaveBeenCalledWith(0, 0, 320, 180);
+    expect(onReveal).toHaveBeenCalledTimes(1);
+    expect(ref.current?.getProgress()).toBe(1);
+  });
+
   it('reset → idle 且 progress 歸零', () => {
     const ref = createRef<ScratchCardRef>();
     render(<ScratchCard ref={ref} prize={winPrize} />, { wrapper: Wrapper });

@@ -192,36 +192,36 @@ export const SmashEgg = forwardRef<SmashEggRef, SmashEggProps>(function SmashEgg
               aria-label={t('smashEgg.eggLabel', { index: i + 1 })}
               aria-describedby={liveRegionId}
             >
-              <span
-                className={`pk-egg__hammer${isPicked && !smashed ? ' pk-egg__hammer--swing' : ''}`}
-                style={
-                  isPicked && !smashed
-                    ? { animationDuration: `${Math.max(0, hammerDelayMs)}ms` }
-                    : undefined
-                }
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-                  <path
-                    d="M13 8h34a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6Z"
-                    fill="var(--pk-fg-1)"
-                    stroke="var(--pk-border-strong)"
-                    strokeWidth="2"
-                  />
-                  <path d="M16 8h8v24h-8z" fill="var(--pk-fg-2)" opacity="0.72" />
-                  <path
-                    d="m38 29 9 5-17 28-9-5 17-28Z"
-                    fill="var(--pk-accent-2)"
-                    stroke="var(--pk-border-strong)"
-                    strokeWidth="1.5"
-                  />
-                  <path d="m40 34 3 2-14 22-3-2 14-22Z" fill="white" opacity="0.24" />
-                </svg>
-              </span>
               <div
                 className={`pk-egg__egg${cracked ? ' pk-egg__egg--cracked' : ''}`}
                 aria-hidden="true"
               >
+                <span
+                  className={`pk-egg__hammer${isPicked && !smashed ? ' pk-egg__hammer--swing' : ''}`}
+                  style={
+                    isPicked && !smashed
+                      ? { animationDuration: `${Math.max(0, hammerDelayMs)}ms` }
+                      : undefined
+                  }
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                    <path
+                      d="M13 8h34a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6Z"
+                      fill="var(--pk-fg-1)"
+                      stroke="var(--pk-border-strong)"
+                      strokeWidth="2"
+                    />
+                    <path d="M16 8h8v24h-8z" fill="var(--pk-fg-2)" opacity="0.72" />
+                    <path
+                      d="m38 29 9 5-17 28-9-5 17-28Z"
+                      fill="var(--pk-accent-2)"
+                      stroke="var(--pk-border-strong)"
+                      strokeWidth="1.5"
+                    />
+                    <path d="m40 34 3 2-14 22-3-2 14-22Z" fill="white" opacity="0.24" />
+                  </svg>
+                </span>
                 {cracked ? (
                   <span className={`pk-egg__reveal${egg.win ? '' : ' pk-egg__reveal--miss'}`}>
                     {resolveLocalized(egg.label, lang)}

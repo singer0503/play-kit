@@ -27,6 +27,45 @@ const GAMES = [
   'daily-checkin',
 ] as const;
 
+test('smash-egg hammer stays on the selected egg in scaled and padded embeds', async ({ page }) => {
+  await page.clock.install();
+  await page.clock.pauseAt(new Date());
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const index of [0, 1, 2]) {
+      await page.goto(`/?hammer-case=${width}-${index}#smash-egg`);
+      const game = page.locator('.pk-egg').first();
+      await expect(game).toBeVisible();
+      // Reproduce host layout overrides without changing the component's artwork.
+      await game.locator('.pk-egg__stage').evaluateAll((stages) => {
+        for (const stage of stages) (stage as HTMLElement).style.paddingTop = '76px';
+      });
+      const selected = game.locator('.pk-egg__stage').nth(index);
+      await selected.click();
+      const geometry = await selected.evaluate((stage) => {
+        const egg = stage.querySelector<HTMLElement>('.pk-egg__egg');
+        const hammer = stage.querySelector<HTMLElement>('.pk-egg__hammer--swing');
+        if (!egg || !hammer) throw new Error('Missing selected egg or hammer');
+        for (const animation of hammer.getAnimations()) animation.finish();
+        const head = hammer.querySelector('path')?.getBoundingClientRect();
+        const shell = egg.querySelector('ellipse')?.getBoundingClientRect();
+        if (!head || !shell) throw new Error('Missing hammer head or egg shell');
+        return {
+          anchoredToEgg: hammer.offsetParent === egg,
+          overlapX: Math.min(head.right, shell.right) - Math.max(head.left, shell.left),
+          overlapY: Math.min(head.bottom, shell.bottom) - Math.max(head.top, shell.top),
+          headCenterY: (head.top + head.bottom) / 2,
+          eggMiddleY: (shell.top + shell.bottom) / 2,
+        };
+      });
+      expect(geometry.anchoredToEgg).toBe(true);
+      expect(geometry.overlapX).toBeGreaterThan(0);
+      expect(geometry.overlapY).toBeGreaterThan(0);
+      expect(geometry.headCenterY).toBeLessThan(geometry.eggMiddleY);
+    }
+  }
+});
+
 test.describe('smoke: 17 款 game 個別載入', () => {
   for (const id of GAMES) {
     test(`${id} 路由載入後 .pk-game 可見、無 console error`, async ({ page }) => {

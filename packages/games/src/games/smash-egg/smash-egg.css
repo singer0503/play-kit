@@ -55,7 +55,8 @@
 
 .pk-egg__hammer {
   position: absolute;
-  top: calc(14 * var(--pk-px, 1px));
+  /* Anchor to the egg artwork, including when a host changes the stage padding. */
+  top: calc(-14 * var(--pk-px, 1px));
   left: calc(50% + 18 * var(--pk-px, 1px));
   width: calc(48 * var(--pk-px, 1px));
   height: calc(48 * var(--pk-px, 1px));
