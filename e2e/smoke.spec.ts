@@ -27,7 +27,9 @@ const GAMES = [
   'daily-checkin',
 ] as const;
 
-test('smash-egg hammer stays on the selected egg in scaled and padded embeds', async ({ page }) => {
+test('smash-egg hammer swings right to left onto the selected egg in scaled embeds', async ({
+  page,
+}) => {
   await page.clock.install();
   await page.clock.pauseAt(new Date());
   for (const width of [320, 390, 768]) {
@@ -46,12 +48,24 @@ test('smash-egg hammer stays on the selected egg in scaled and padded embeds', a
         const egg = stage.querySelector<HTMLElement>('.pk-egg__egg');
         const hammer = stage.querySelector<HTMLElement>('.pk-egg__hammer--swing');
         if (!egg || !hammer) throw new Error('Missing selected egg or hammer');
-        for (const animation of hammer.getAnimations()) animation.finish();
-        const head = hammer.querySelector('path')?.getBoundingClientRect();
+        const animation = hammer.getAnimations()[0];
+        const headElement = hammer.querySelector('.pk-egg__hammer-head');
+        if (!animation || !headElement) throw new Error('Missing swing or hammer head');
+        animation.pause();
+        animation.currentTime = Number(animation.effect?.getTiming().duration) * 0.4;
+        const lifted = headElement.getBoundingClientRect();
+        animation.finish();
+        const head = headElement.getBoundingClientRect();
+        const handle = hammer.querySelector('.pk-egg__hammer-handle')?.getBoundingClientRect();
         const shell = egg.querySelector('ellipse')?.getBoundingClientRect();
-        if (!head || !shell) throw new Error('Missing hammer head or egg shell');
+        if (!handle || !shell) throw new Error('Missing handle or egg shell');
         return {
           anchoredToEgg: hammer.offsetParent === egg,
+          travelX: (head.left + head.right - lifted.left - lifted.right) / 2,
+          travelY: (head.top + head.bottom - lifted.top - lifted.bottom) / 2,
+          uprightHead: head.height > head.width,
+          horizontalHandle: handle.width > handle.height * 4,
+          headAndHandleAligned: Math.abs(head.top + head.bottom - handle.top - handle.bottom) < 2,
           overlapX: Math.min(head.right, shell.right) - Math.max(head.left, shell.left),
           overlapY: Math.min(head.bottom, shell.bottom) - Math.max(head.top, shell.top),
           headCenterY: (head.top + head.bottom) / 2,
@@ -59,9 +73,17 @@ test('smash-egg hammer stays on the selected egg in scaled and padded embeds', a
         };
       });
       expect(geometry.anchoredToEgg).toBe(true);
+      expect(geometry.travelX).toBeLessThan(-10);
+      expect(geometry.travelY).toBeGreaterThan(10);
+      expect(geometry.uprightHead).toBe(true);
+      expect(geometry.horizontalHandle).toBe(true);
+      expect(geometry.headAndHandleAligned).toBe(true);
       expect(geometry.overlapX).toBeGreaterThan(0);
       expect(geometry.overlapY).toBeGreaterThan(0);
       expect(geometry.headCenterY).toBeLessThan(geometry.eggMiddleY);
+      if (width === 390 && index === 1) {
+        await game.screenshot({ path: test.info().outputPath('hammer-impact.png') });
+      }
     }
   }
 });

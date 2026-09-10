@@ -1,5 +1,14 @@
 # @play-kit/games
 
+## 0.4.3
+
+### Patch Changes
+
+- Correct Smash Egg's gavel silhouette: the head and handle are perpendicular.
+  Swing from the upper right down to the left around the grip, landing upright
+  on the selected egg. Inspired by the NutUI Hiteggs interaction; the artwork
+  remains a self-contained SVG and timing still follows `hammerDelayMs`.
+
 ## 0.4.2
 
 ### Patch Changes

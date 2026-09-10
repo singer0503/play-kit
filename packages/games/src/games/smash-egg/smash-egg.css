@@ -56,13 +56,14 @@
 .pk-egg__hammer {
   position: absolute;
   /* Anchor to the egg artwork, including when a host changes the stage padding. */
-  top: calc(-14 * var(--pk-px, 1px));
-  left: calc(50% + 18 * var(--pk-px, 1px));
-  width: calc(48 * var(--pk-px, 1px));
+  top: calc(-22 * var(--pk-px, 1px));
+  left: calc(50% - 14 * var(--pk-px, 1px));
+  width: calc(72 * var(--pk-px, 1px));
   height: calc(48 * var(--pk-px, 1px));
   opacity: 0;
-  transform: translate(-50%, calc(-14 * var(--pk-px, 1px))) rotate(-48deg);
-  transform-origin: 30% 82%;
+  transform: rotate(58deg);
+  /* Grip stays on the right; the upright head swings left and down onto the egg. */
+  transform-origin: 90% 50%;
   transition: opacity var(--pk-duration-fast) ease;
   pointer-events: none;
   z-index: 2;
@@ -81,17 +82,17 @@
 }
 @keyframes pk-egg-swing {
   0% {
-    transform: translate(-50%, calc(-14 * var(--pk-px, 1px))) rotate(-48deg);
+    transform: rotate(58deg);
     opacity: 0;
   }
   20% {
     opacity: 1;
   }
-  65% {
-    transform: translate(-50%, calc(-8 * var(--pk-px, 1px))) rotate(-38deg);
+  40% {
+    transform: rotate(68deg);
   }
   100% {
-    transform: translate(-55%, calc(4 * var(--pk-px, 1px))) rotate(22deg);
+    transform: rotate(0deg);
     opacity: 1;
   }
 }

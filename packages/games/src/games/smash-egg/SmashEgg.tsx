@@ -205,21 +205,41 @@ export const SmashEgg = forwardRef<SmashEggRef, SmashEggProps>(function SmashEgg
                   }
                   aria-hidden="true"
                 >
-                  <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-                    <path
-                      d="M13 8h34a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6Z"
-                      fill="var(--pk-fg-1)"
-                      stroke="var(--pk-border-strong)"
+                  <svg viewBox="0 0 96 64" focusable="false" aria-hidden="true">
+                    <defs>
+                      <linearGradient id={`${svgIdPrefix}-hammer-${i}`} x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stopColor="oklch(0.68 0.14 65)" />
+                        <stop offset="0.4" stopColor="oklch(0.92 0.12 90)" />
+                        <stop offset="1" stopColor="oklch(0.72 0.14 65)" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      className="pk-egg__hammer-handle"
+                      x="32"
+                      y="27"
+                      width="60"
+                      height="10"
+                      rx="5"
+                      fill="oklch(0.48 0.09 50)"
+                      stroke="oklch(0.32 0.06 50)"
                       strokeWidth="2"
                     />
-                    <path d="M16 8h8v24h-8z" fill="var(--pk-fg-2)" opacity="0.72" />
                     <path
-                      d="m38 29 9 5-17 28-9-5 17-28Z"
-                      fill="var(--pk-accent-2)"
-                      stroke="var(--pk-border-strong)"
-                      strokeWidth="1.5"
+                      d="M40 30h44"
+                      stroke="oklch(0.68 0.1 65)"
+                      strokeWidth="2"
+                      strokeLinecap="round"
                     />
-                    <path d="m40 34 3 2-14 22-3-2 14-22Z" fill="white" opacity="0.24" />
+                    <g
+                      className="pk-egg__hammer-head"
+                      fill={`url(#${svgIdPrefix}-hammer-${i})`}
+                      stroke="oklch(0.42 0.09 60)"
+                      strokeWidth="2"
+                    >
+                      <rect x="10" y="12" width="28" height="40" rx="4" />
+                      <rect x="6" y="6" width="36" height="10" rx="4" />
+                      <rect x="6" y="48" width="36" height="10" rx="4" />
+                    </g>
                   </svg>
                 </span>
                 {cracked ? (
